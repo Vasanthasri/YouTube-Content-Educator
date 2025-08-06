@@ -1,0 +1,14 @@
+streamlit
+langchain
+langchain-community
+langchain-groq
+sentence-transformers
+pytube
+python-dotenv
+tqdm
+scikit-learn
+transformers
+torch
+langchain_huggingface
+youtube-transcript-api
+faiss-cpu
