@@ -26,7 +26,7 @@ def get_youtube_transcript(url):
     try:
         video_id = YouTube(url).video_id
         transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
-        transcript = transcript_list.find_transcript(["en"])
+        transcript = transcript_list.find_transcript(["ta", "en"])
         transcript_data = transcript.fetch()
         text = " ".join([item.text for item in transcript_data])
         return text
@@ -63,7 +63,7 @@ if st.button("Process Video"):
             splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
             docs = splitter.split_documents(documents)
 
-            embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+            embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
             vectorstore = FAISS.from_documents(docs, embeddings)
             retriever = vectorstore.as_retriever()
             
