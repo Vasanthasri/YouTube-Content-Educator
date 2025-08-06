@@ -6,14 +6,14 @@ from langchain_community.vectorstores import FAISS
 from langchain_community.document_loaders import TextLoader
 from langchain.text_splitter import CharacterTextSplitter
 from langchain.chains import RetrievalQA
-from langchain_groq import ChatGroq  # << NEW
+from langchain_groq import ChatGroq  
 from pytube import YouTube
 from youtube_transcript_api import (
     YouTubeTranscriptApi,
     TranscriptsDisabled, 
     NoTranscriptFound,
     VideoUnavailable,
-    CouldNotRetrieveTranscript  # << Fix typo
+    CouldNotRetrieveTranscript  
 )
 from dotenv import load_dotenv
 load_dotenv()
@@ -68,7 +68,7 @@ if st.button("Process Video"):
             retriever = vectorstore.as_retriever()
             
             # Use Groq LLM
-            llm = ChatGroq(temperature=0, model_name="llama3-8b-8192")# You can also use llama3-70b
+            llm = ChatGroq(temperature=0, model_name="llama3-8b-8192")
             qa_chain = RetrievalQA.from_chain_type(llm=llm, retriever=retriever)
 
             st.session_state.qa_chain = qa_chain
